@@ -1,0 +1,20 @@
+# Makefile for CUDA Capstone Project
+# Compiler
+NVCC = nvcc
+
+# Flags
+NVCC_FLAGS = -O3 -std=c++11
+
+# Target executable
+TARGET = image_proc
+
+# Source files
+SRCS = main.cu
+
+all: $(TARGET)
+
+$(TARGET): $(SRCS)
+	$(NVCC) $(NVCC_FLAGS) -o $(TARGET) $(SRCS)
+
+clean:
+	rm -f $(TARGET) *.o output.ppm
